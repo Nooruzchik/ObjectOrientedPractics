@@ -20,14 +20,12 @@ namespace ObjectOrientedPractics.View.Tabs
         {
             InitializeComponent();
 
-            // 1. СНАЧАЛА создаем объект заказа
             _priorityOrder = new PriorityOrder(new Address(), new List<Item>(), DateTime.Now.AddDays(1), DeliveryTime.NineToEleven);
-            // 2. ТЕПЕРЬ инициализируем ComboBox. 
-            // Событие выстрелит, но _priorityOrder уже не null, поэтому ошибки не будет.
+
+            // инициализируем ComboBox
             StatusComboBox.DataSource = Enum.GetValues(typeof(OrderStatus));
             DeliveryTimeComboBox.DataSource = Enum.GetValues(typeof(DeliveryTime));
 
-            // 3. Обновляем интерфейс
             UpdateOrderInfo();
         }
 
@@ -35,19 +33,18 @@ namespace ObjectOrientedPractics.View.Tabs
         /// Метод для обновления отображения данных о заказе на форме.
         /// </summary>
         private void UpdateOrderInfo()
-        {
-            // Поля Id и Created только для чтения
+        { 
             IdTextBox.Text = _priorityOrder.Id.ToString();
             CreatedTextBox.Text = _priorityOrder.CreationDate.ToString();
 
-            // Устанавливаем выбранные значения в ComboBox
+            // устанавливаем значения в ComboBox
             StatusComboBox.SelectedItem = _priorityOrder.Status;
             DeliveryTimeComboBox.SelectedItem = _priorityOrder.DeliveryTime;
 
-            // Отображаем адрес
+            // адрес
             AddressControl1.Address = _priorityOrder.DeliveryAddress;
 
-            // Заполняем ListBox товарами с помощью цикла for
+            // заполняем ListBox товарами 
             OrderItemsListBox.Items.Clear();
             for (int i = 0; i < _priorityOrder.Items.Count; i++)
             {
@@ -55,7 +52,7 @@ namespace ObjectOrientedPractics.View.Tabs
                 OrderItemsListBox.Items.Add(_priorityOrder.Items[i].Name);
             }
 
-            // Обновляем сумму
+            // обновление суммы
             PriceLabel.Text = _priorityOrder.TotalCost.ToString("C2");
         }
 
@@ -71,7 +68,6 @@ namespace ObjectOrientedPractics.View.Tabs
             }
         }
 
-        // Событие: Пользователь выбрал новое время доставки в ComboBox
         private void deliveryTimeComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (_priorityOrder == null) return;
