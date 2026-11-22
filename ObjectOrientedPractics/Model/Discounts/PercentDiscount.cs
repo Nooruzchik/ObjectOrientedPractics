@@ -1,12 +1,13 @@
-﻿using System;
+﻿using ObjectOrientedPractics.Model.Enums;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ObjectOrientedPractics.Model
+namespace ObjectOrientedPractics.Model.Discounts
 {
-    public class PercentDiscount
+    public class PercentDiscount : IDiscount
     {
         private Category _category;
         private int _percent;
@@ -72,7 +73,7 @@ namespace ObjectOrientedPractics.Model
                 return 0;
             }
 
-            double discount = (categoryCost * (double)_percent) / 100.0;
+            double discount = categoryCost * _percent / 100.0;
             
             return discount;
         }

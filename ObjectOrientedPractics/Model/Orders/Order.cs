@@ -1,11 +1,12 @@
-﻿using ObjectOrientedPractics.Services;
+﻿using ObjectOrientedPractics.Model.Enums;
+using ObjectOrientedPractics.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ObjectOrientedPractics.Model
+namespace ObjectOrientedPractics.Model.Orders
 {
     public class Order
     {
@@ -33,6 +34,8 @@ namespace ObjectOrientedPractics.Model
         /// Статус заказа.
         /// </summary>
         private OrderStatus _status;
+
+        public double DiscountAmount { get; set; }
 
         /// <summary>
         /// Возвращает уникальный идентификатор заказа.
@@ -95,6 +98,17 @@ namespace ObjectOrientedPractics.Model
                     total += _items[i].Cost;
                 }
                 return total;
+            }
+        }
+
+        /// <summary>
+        /// Возвращает итоговую стоимость заказа с учетом скидки.
+        /// </summary>
+        public double Total
+        {
+            get
+            {
+                return TotalCost - DiscountAmount;
             }
         }
 

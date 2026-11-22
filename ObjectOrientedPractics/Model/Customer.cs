@@ -1,6 +1,7 @@
-﻿using ObjectOrientedPractics.Services;
+﻿using ObjectOrientedPractics.Model.Orders;
+using ObjectOrientedPractics.Model.Discounts;
+using ObjectOrientedPractics.Services;
 using System;
-using System.Collections.Generic;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -36,6 +37,11 @@ namespace ObjectOrientedPractics.Model
         /// Список заказов покупателя.
         /// </summary>
         private List<Order> _orders;
+
+        /// <summary>
+        /// Список скидок покупателя
+        /// </summary>
+        public List<IDiscount> Discounts { get; set; }
 
         /// <summary>
         /// Возвращает и задаёт значение, является ли покупатель приоритетным.
@@ -98,6 +104,9 @@ namespace ObjectOrientedPractics.Model
             _id = IdGenerator.GetNextId();
             _cart = new Cart();
             _orders = new List<Order>();
+
+            Discounts = new List<IDiscount>();
+            Discounts.Add(new PointsDiscount());
         }
 
         /// <summary>
@@ -112,6 +121,9 @@ namespace ObjectOrientedPractics.Model
             _cart = new Cart();
             _orders = new List<Order>();
             _id = IdGenerator.GetNextId();
+
+            Discounts = new List<IDiscount>();
+            Discounts.Add(new PointsDiscount());
         }
 
         public override string ToString()
