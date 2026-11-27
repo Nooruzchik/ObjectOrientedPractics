@@ -37,11 +37,16 @@
             Customer = new DataGridViewTextBoxColumn();
             Address = new DataGridViewTextBoxColumn();
             Cost = new DataGridViewTextBoxColumn();
+            DiscountAmount = new DataGridViewTextBoxColumn();
+            Total = new DataGridViewTextBoxColumn();
             Status = new DataGridViewTextBoxColumn();
             panel2 = new Panel();
-            DeliveryTimeComboBox = new ComboBox();
+            TotalLabel = new Label();
+            label4 = new Label();
+            priorityOptionsPanel = new Panel();
             DeliveryTimeLabel = new Label();
             PriorityOptionsLabel = new Label();
+            DeliveryTimeComboBox = new ComboBox();
             PriceLabel = new Label();
             AmountLabel = new Label();
             OrderItemsListBox = new ListBox();
@@ -54,7 +59,6 @@
             IDLabel = new Label();
             SelectedOrderLavel = new Label();
             addressControl1 = new ObjectOrientedPractics.View.Controls.AddressControl();
-            priorityOptionsPanel = new Panel();
             tableLayoutPanel1.SuspendLayout();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)OrdersDataGridView).BeginInit();
@@ -101,7 +105,7 @@
             // 
             OrdersDataGridView.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             OrdersDataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            OrdersDataGridView.Columns.AddRange(new DataGridViewColumn[] { Id, Date, Customer, Address, Cost, Status });
+            OrdersDataGridView.Columns.AddRange(new DataGridViewColumn[] { Id, Date, Customer, Address, Cost, DiscountAmount, Total, Status });
             OrdersDataGridView.Location = new Point(3, 32);
             OrdersDataGridView.Name = "OrdersDataGridView";
             OrdersDataGridView.Size = new Size(438, 759);
@@ -133,6 +137,16 @@
             Cost.HeaderText = "Стоимость";
             Cost.Name = "Cost";
             // 
+            // DiscountAmount
+            // 
+            DiscountAmount.HeaderText = "Скидка";
+            DiscountAmount.Name = "DiscountAmount";
+            // 
+            // Total
+            // 
+            Total.HeaderText = "Итого";
+            Total.Name = "Total";
+            // 
             // Status
             // 
             Status.HeaderText = "Статус";
@@ -140,6 +154,8 @@
             // 
             // panel2
             // 
+            panel2.Controls.Add(TotalLabel);
+            panel2.Controls.Add(label4);
             panel2.Controls.Add(priorityOptionsPanel);
             panel2.Controls.Add(PriceLabel);
             panel2.Controls.Add(AmountLabel);
@@ -159,15 +175,37 @@
             panel2.Size = new Size(544, 794);
             panel2.TabIndex = 1;
             // 
-            // DeliveryTimeComboBox
+            // TotalLabel
             // 
-            DeliveryTimeComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
-            DeliveryTimeComboBox.FormattingEnabled = true;
-            DeliveryTimeComboBox.Location = new Point(88, 42);
-            DeliveryTimeComboBox.Name = "DeliveryTimeComboBox";
-            DeliveryTimeComboBox.Size = new Size(141, 23);
-            DeliveryTimeComboBox.TabIndex = 15;
-            DeliveryTimeComboBox.SelectedIndexChanged += DeliveryTimeComboBox_SelectedIndexChanged;
+            TotalLabel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            TotalLabel.Font = new Font("Segoe UI Black", 20F, FontStyle.Bold);
+            TotalLabel.Location = new Point(300, 616);
+            TotalLabel.Name = "TotalLabel";
+            TotalLabel.Size = new Size(210, 52);
+            TotalLabel.TabIndex = 20;
+            TotalLabel.Text = "0,0";
+            TotalLabel.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // label4
+            // 
+            label4.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            label4.AutoSize = true;
+            label4.Font = new Font("Segoe UI", 14F);
+            label4.Location = new Point(455, 591);
+            label4.Name = "label4";
+            label4.Size = new Size(52, 25);
+            label4.TabIndex = 19;
+            label4.Text = "Total";
+            // 
+            // priorityOptionsPanel
+            // 
+            priorityOptionsPanel.Controls.Add(DeliveryTimeLabel);
+            priorityOptionsPanel.Controls.Add(PriorityOptionsLabel);
+            priorityOptionsPanel.Controls.Add(DeliveryTimeComboBox);
+            priorityOptionsPanel.Location = new Point(297, 5);
+            priorityOptionsPanel.Name = "priorityOptionsPanel";
+            priorityOptionsPanel.Size = new Size(243, 100);
+            priorityOptionsPanel.TabIndex = 16;
             // 
             // DeliveryTimeLabel
             // 
@@ -188,11 +226,21 @@
             PriorityOptionsLabel.TabIndex = 13;
             PriorityOptionsLabel.Text = "Priority Options";
             // 
+            // DeliveryTimeComboBox
+            // 
+            DeliveryTimeComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            DeliveryTimeComboBox.FormattingEnabled = true;
+            DeliveryTimeComboBox.Location = new Point(88, 42);
+            DeliveryTimeComboBox.Name = "DeliveryTimeComboBox";
+            DeliveryTimeComboBox.Size = new Size(141, 23);
+            DeliveryTimeComboBox.TabIndex = 15;
+            DeliveryTimeComboBox.SelectedIndexChanged += DeliveryTimeComboBox_SelectedIndexChanged;
+            // 
             // PriceLabel
             // 
-            PriceLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            PriceLabel.Font = new Font("Segoe UI Black", 16F, FontStyle.Bold);
-            PriceLabel.Location = new Point(344, 612);
+            PriceLabel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            PriceLabel.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold);
+            PriceLabel.Location = new Point(344, 561);
             PriceLabel.Name = "PriceLabel";
             PriceLabel.Size = new Size(163, 30);
             PriceLabel.TabIndex = 12;
@@ -201,9 +249,9 @@
             // 
             // AmountLabel
             // 
-            AmountLabel.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
+            AmountLabel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             AmountLabel.AutoSize = true;
-            AmountLabel.Location = new Point(453, 585);
+            AmountLabel.Location = new Point(453, 546);
             AmountLabel.Name = "AmountLabel";
             AmountLabel.Size = new Size(54, 15);
             AmountLabel.TabIndex = 11;
@@ -215,7 +263,7 @@
             OrderItemsListBox.Enabled = false;
             OrderItemsListBox.FormattingEnabled = true;
             OrderItemsListBox.ItemHeight = 15;
-            OrderItemsListBox.Location = new Point(15, 426);
+            OrderItemsListBox.Location = new Point(15, 387);
             OrderItemsListBox.Name = "OrderItemsListBox";
             OrderItemsListBox.Size = new Size(492, 139);
             OrderItemsListBox.TabIndex = 10;
@@ -225,7 +273,7 @@
             label6.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             label6.AutoSize = true;
             label6.Font = new Font("Segoe UI Black", 9F, FontStyle.Bold);
-            label6.Location = new Point(15, 408);
+            label6.Location = new Point(15, 369);
             label6.Name = "label6";
             label6.Size = new Size(77, 15);
             label6.TabIndex = 9;
@@ -300,20 +348,10 @@
             // 
             addressControl1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             addressControl1.Enabled = false;
-            addressControl1.Location = new Point(3, 182);
+            addressControl1.Location = new Point(4, 158);
             addressControl1.Name = "addressControl1";
             addressControl1.Size = new Size(537, 214);
             addressControl1.TabIndex = 0;
-            // 
-            // priorityOptionsPanel
-            // 
-            priorityOptionsPanel.Controls.Add(DeliveryTimeLabel);
-            priorityOptionsPanel.Controls.Add(PriorityOptionsLabel);
-            priorityOptionsPanel.Controls.Add(DeliveryTimeComboBox);
-            priorityOptionsPanel.Location = new Point(297, 5);
-            priorityOptionsPanel.Name = "priorityOptionsPanel";
-            priorityOptionsPanel.Size = new Size(243, 100);
-            priorityOptionsPanel.TabIndex = 16;
             // 
             // OrderTab
             // 
@@ -352,15 +390,19 @@
         private Label CreatedLabel;
         private Label IDLabel;
         private Label SelectedOrderLavel;
+        private Label PriorityOptionsLabel;
+        private ComboBox DeliveryTimeComboBox;
+        private Label DeliveryTimeLabel;
+        private Panel priorityOptionsPanel;
         private DataGridViewTextBoxColumn Id;
         private DataGridViewTextBoxColumn Date;
         private DataGridViewTextBoxColumn Customer;
         private DataGridViewTextBoxColumn Address;
         private DataGridViewTextBoxColumn Cost;
+        private DataGridViewTextBoxColumn DiscountAmount;
+        private DataGridViewTextBoxColumn Total;
         private DataGridViewTextBoxColumn Status;
-        private Label PriorityOptionsLabel;
-        private ComboBox DeliveryTimeComboBox;
-        private Label DeliveryTimeLabel;
-        private Panel priorityOptionsPanel;
+        private Label TotalLabel;
+        private Label label4;
     }
 }

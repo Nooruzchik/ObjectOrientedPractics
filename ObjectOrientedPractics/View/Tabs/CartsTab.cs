@@ -1,5 +1,6 @@
 ﻿using ObjectOrientedPractics.Model;
 using ObjectOrientedPractics.Model.Orders;
+using ObjectOrientedPractics.Model.Discounts;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -104,6 +105,11 @@ namespace ObjectOrientedPractics.View.Tabs
                     _currentCustomer = null;
                     CartListBox.DataSource = null;
                     PriceLabel.Text = "0,00";
+
+                    // очищаем скидки, если нет покупателя
+                    DiscountsCheckedListBox.Items.Clear();
+                    DiscountAmountLabel.Text = "0,00";
+                    TotalLabel.Text = "0,00";
                 }
             }
         }
@@ -128,6 +134,7 @@ namespace ObjectOrientedPractics.View.Tabs
                 CartListBox.DisplayMember = nameof(Item.Name);
 
                 UpdateAmount();
+                CalculateDiscountAndTotal();
             }
             else
             {
@@ -143,15 +150,35 @@ namespace ObjectOrientedPractics.View.Tabs
         {
             if (_currentCustomer == null)
             {
-                MessageBox.Show("Выберите покупателя!", "Ошибка", 
+                MessageBox.Show("Выберите покупателя!", "Ошибка",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (_currentCustomer.Cart.Items.Count ==0)
+            if (_currentCustomer.Cart.Items.Count == 0)
             {
                 MessageBox.Show("Корзина пуста! Добавьте товары для создания заказа", "Ошибка",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
+            }
+
+            // Получаем список товаров в корзине
+            List<Item> cartItems = _currentCustomer.Cart.Items.ToList();
+            double appliedDiscountAmount = 0;
+
+            // применение скидки (только те, где стоят галочки)
+            for (int i = 0; i < _currentCustomer.Discounts.Count; i++)
+            {
+                if (DiscountsCheckedListBox.GetItemChecked(i))
+                {
+                    // Вызываем через интерфейс IDiscount
+                    appliedDiscountAmount += _currentCustomer.Discounts[i].Apply(cartItems);
+                }
+            }
+
+            // обновление скидки (для ВСЕХ, даже для невыбранных — начисляем баллы/проценты)
+            for (int i = 0; i < _currentCustomer.Discounts.Count; i++)
+            {
+                _currentCustomer.Discounts[i].Update(cartItems);
             }
 
             // Создаем заказ
@@ -164,7 +191,7 @@ namespace ObjectOrientedPractics.View.Tabs
                     _currentCustomer.Address,
                     _currentCustomer.Cart.Items.ToList(),
                     DateTime.Now.AddDays(1),
-                    DeliveryTime.NineToEleven 
+                    DeliveryTime.NineToEleven
                 );
             }
             else
@@ -173,9 +200,10 @@ namespace ObjectOrientedPractics.View.Tabs
                 newOrder = new Order(_currentCustomer.Address, _currentCustomer.Cart.Items.ToList());
             }
 
+            newOrder.DiscountAmount = appliedDiscountAmount;
+
             // Добавляем заказ в список заказов покупателя
             _currentCustomer.Orders.Add(newOrder);
-
             _currentCustomer.Cart.Items.Clear();
 
             CartListBox.DataSource = null;
@@ -183,6 +211,8 @@ namespace ObjectOrientedPractics.View.Tabs
             CartListBox.DisplayMember = nameof(Item.Name);
 
             UpdateAmount();
+
+            UpdateDiscounts();
 
             MessageBox.Show("Заказ успешно создан!", "Успех",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -195,7 +225,7 @@ namespace ObjectOrientedPractics.View.Tabs
                 return;
             }
 
-            if (CartListBox.SelectedItem is Item selectedItem) 
+            if (CartListBox.SelectedItem is Item selectedItem)
             {
                 _currentCustomer.Cart.Items.Remove(selectedItem);
 
@@ -204,6 +234,7 @@ namespace ObjectOrientedPractics.View.Tabs
                 CartListBox.DisplayMember = nameof(Item.Name);
 
                 UpdateAmount();
+                CalculateDiscountAndTotal();
             }
         }
 
@@ -221,6 +252,7 @@ namespace ObjectOrientedPractics.View.Tabs
             CartListBox.DisplayMember = nameof(Item.Name);
 
             UpdateAmount();
+            CalculateDiscountAndTotal();
         }
 
         /// <summary>
@@ -234,6 +266,9 @@ namespace ObjectOrientedPractics.View.Tabs
             {
                 CartListBox.DataSource = null;
                 PriceLabel.Text = "0.00";
+                DiscountsCheckedListBox.Items.Clear();
+                DiscountAmountLabel.Text = "0.00";
+                TotalLabel.Text = "0.00";
                 return;
             }
 
@@ -242,6 +277,9 @@ namespace ObjectOrientedPractics.View.Tabs
             CartListBox.DisplayMember = nameof(Item.Name);
 
             UpdateAmount();
+
+            // при смене покупателя загружаем его скидки
+            UpdateDiscounts();
         }
 
         private void ItemsListBox_SelectedIndexChanged(object sender, EventArgs e)
@@ -264,6 +302,64 @@ namespace ObjectOrientedPractics.View.Tabs
             {
                 PriceLabel.Text = "0.00";
             }
+        }
+
+        /// <summary>
+        /// Обновляет CheckedListBox скидками текущего покупателя.
+        /// </summary>
+        private void UpdateDiscounts()
+        {
+            DiscountsCheckedListBox.Items.Clear();
+
+            if (_currentCustomer == null) return;
+
+            for (int i = 0; i < _currentCustomer.Discounts.Count; i++)
+            {
+                // Добавляем строку Info
+                DiscountsCheckedListBox.Items.Add(_currentCustomer.Discounts[i].Info);
+
+                // По умолчанию ставим галочку (максимальная скидка)
+                DiscountsCheckedListBox.SetItemChecked(i, true);
+            }
+
+            CalculateDiscountAndTotal();
+        }
+
+        /// <summary>
+        /// Считает скидку и итоговую стоимость на основе галочек.
+        /// </summary>
+        private void CalculateDiscountAndTotal()
+        {
+            if (_currentCustomer == null) return;
+
+            // Получаем товары из корзины
+            List<Item> cartItems = _currentCustomer.Cart.Items.ToList();
+            double totalDiscount = 0;
+
+            // Идем по всем скидкам
+            for (int i = 0; i < DiscountsCheckedListBox.Items.Count; i++)
+            {
+                // Если стоит галочка — считаем эту скидку
+                if (DiscountsCheckedListBox.GetItemChecked(i))
+                {
+                    totalDiscount += _currentCustomer.Discounts[i].Calculate(cartItems);
+                }
+            }
+
+            // Общая сумма без скидки
+            double totalCost = _currentCustomer.Cart.Amount;
+
+            // Выводим в UI
+            DiscountAmountLabel.Text = totalDiscount.ToString("C2");
+            TotalLabel.Text = (totalCost - totalDiscount).ToString("C2");
+        }
+
+        private void DiscountsCheckedListBox_ItemCheck(object sender, ItemCheckEventArgs e)
+        {
+            this.BeginInvoke((MethodInvoker)delegate
+            {
+                CalculateDiscountAndTotal();
+            });
         }
     }
 }

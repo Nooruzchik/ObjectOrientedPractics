@@ -45,6 +45,11 @@
             NameLabel = new Label();
             IdLabel = new Label();
             SelectedCustomersLabel = new Label();
+            panel4 = new Panel();
+            removeDiscountButton = new Button();
+            discountsLabel = new Label();
+            discountsListBox = new ListBox();
+            addDiscountButton = new Button();
             addressControl = new ObjectOrientedPractics.View.Controls.AddressControl();
             tableLayoutPanel1.SuspendLayout();
             panel1.SuspendLayout();
@@ -52,6 +57,7 @@
             panel2.SuspendLayout();
             tableLayoutPanel3.SuspendLayout();
             panel3.SuspendLayout();
+            panel4.SuspendLayout();
             SuspendLayout();
             // 
             // tableLayoutPanel1
@@ -166,7 +172,7 @@
             tableLayoutPanel3.ColumnCount = 1;
             tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             tableLayoutPanel3.Controls.Add(panel3, 0, 0);
-            tableLayoutPanel3.Controls.Add(addressControl, 0, 1);
+            tableLayoutPanel3.Controls.Add(panel4, 0, 1);
             tableLayoutPanel3.Dock = DockStyle.Fill;
             tableLayoutPanel3.Location = new Point(0, 0);
             tableLayoutPanel3.Name = "tableLayoutPanel3";
@@ -249,12 +255,64 @@
             SelectedCustomersLabel.TabIndex = 0;
             SelectedCustomersLabel.Text = "Selected Customer";
             // 
+            // panel4
+            // 
+            panel4.Controls.Add(removeDiscountButton);
+            panel4.Controls.Add(discountsLabel);
+            panel4.Controls.Add(discountsListBox);
+            panel4.Controls.Add(addDiscountButton);
+            panel4.Controls.Add(addressControl);
+            panel4.Dock = DockStyle.Fill;
+            panel4.Location = new Point(3, 151);
+            panel4.Name = "panel4";
+            panel4.Size = new Size(478, 440);
+            panel4.TabIndex = 1;
+            // 
+            // removeDiscountButton
+            // 
+            removeDiscountButton.Location = new Point(324, 352);
+            removeDiscountButton.Name = "removeDiscountButton";
+            removeDiscountButton.Size = new Size(112, 47);
+            removeDiscountButton.TabIndex = 4;
+            removeDiscountButton.Text = "Remove";
+            removeDiscountButton.UseVisualStyleBackColor = true;
+            removeDiscountButton.Click += removeDiscountButton_Click;
+            // 
+            // discountsLabel
+            // 
+            discountsLabel.AutoSize = true;
+            discountsLabel.Location = new Point(18, 239);
+            discountsLabel.Name = "discountsLabel";
+            discountsLabel.Size = new Size(59, 15);
+            discountsLabel.TabIndex = 3;
+            discountsLabel.Text = "Discounts";
+            // 
+            // discountsListBox
+            // 
+            discountsListBox.FormattingEnabled = true;
+            discountsListBox.ItemHeight = 15;
+            discountsListBox.Location = new Point(18, 260);
+            discountsListBox.Name = "discountsListBox";
+            discountsListBox.Size = new Size(289, 139);
+            discountsListBox.TabIndex = 2;
+            discountsListBox.SelectedIndexChanged += discountsListBox_SelectedIndexChanged;
+            // 
+            // addDiscountButton
+            // 
+            addDiscountButton.Location = new Point(324, 260);
+            addDiscountButton.Name = "addDiscountButton";
+            addDiscountButton.Size = new Size(112, 67);
+            addDiscountButton.TabIndex = 1;
+            addDiscountButton.Text = "Add";
+            addDiscountButton.UseVisualStyleBackColor = true;
+            addDiscountButton.Click += addDiscountButton_Click;
+            // 
             // addressControl
             // 
             addressControl.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            addressControl.Location = new Point(3, 151);
+            addressControl.Location = new Point(3, 3);
             addressControl.Name = "addressControl";
-            addressControl.Size = new Size(478, 300);
+            addressControl.Size = new Size(512, 251);
             addressControl.TabIndex = 1;
             // 
             // CustomersTab
@@ -272,6 +330,8 @@
             tableLayoutPanel3.ResumeLayout(false);
             panel3.ResumeLayout(false);
             panel3.PerformLayout();
+            panel4.ResumeLayout(false);
+            panel4.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -293,7 +353,12 @@
         private Label IdLabel;
         private Label SelectedCustomersLabel;
         private Button EditButton;
-        private Controls.AddressControl addressControl;
         private CheckBox IsPriorityCheckBox;
+        private Panel panel4;
+        private Button removeDiscountButton;
+        private Label discountsLabel;
+        private ListBox discountsListBox;
+        private Button addDiscountButton;
+        private Controls.AddressControl addressControl;
     }
 }

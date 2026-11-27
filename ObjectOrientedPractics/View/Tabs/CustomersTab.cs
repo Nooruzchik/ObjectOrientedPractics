@@ -1,4 +1,5 @@
 ﻿using ObjectOrientedPractics.Model;
+using ObjectOrientedPractics.Model.Discounts;
 using ObjectOrientedPractics.Services;
 using ObjectOrientedPractics.View.Controls;
 using System;
@@ -101,6 +102,9 @@ namespace ObjectOrientedPractics.View.Tabs
             addressControl.Address = _currentCustomer.Address;
 
             IsPriorityCheckBox.Checked = _currentCustomer.IsPriority;
+
+            // Обновляем список скидок при выборе покупателя
+            UpdateDiscountsList();
         }
 
         private bool ValidateName()
@@ -129,6 +133,9 @@ namespace ObjectOrientedPractics.View.Tabs
 
             // сброс галочки, чтобы она не переходила на пустую форму
             IsPriorityCheckBox.Checked = false;
+
+            // Очищаем список скидок, когда покупатель не выбран
+            discountsListBox.Items.Clear();
         }
 
         private void EditButton_Click(object sender, EventArgs e)
@@ -186,6 +193,68 @@ namespace ObjectOrientedPractics.View.Tabs
             {
                 _currentCustomer.IsPriority = IsPriorityCheckBox.Checked;
             }
+        }
+
+        private void UpdateDiscountsList()
+        {
+            discountsListBox.Items.Clear();
+
+            if (_currentCustomer == null)
+            {
+                return;
+            }
+
+            // Используем полиморфизм: вызываем Info у каждого объекта в списке скидок
+            for (int i = 0; i < _currentCustomer.Discounts.Count; i++)
+            {
+                discountsListBox.Items.Add(_currentCustomer.Discounts[i].Info);
+            }
+        }
+
+        private void addDiscountButton_Click(object sender, EventArgs e)
+        {
+            if (_currentCustomer == null)
+            {
+                return;
+            }
+
+            // Создаем всплывающее окно
+            AddDiscountForm addForm = new AddDiscountForm();
+
+            if (addForm.ShowDialog() == DialogResult.OK)
+            {
+                PercentDiscount newDiscount = new PercentDiscount(addForm.SelectedCategory);
+
+                _currentCustomer.Discounts.Add(newDiscount);
+
+                UpdateDiscountsList();
+            }
+        }
+
+        private void removeDiscountButton_Click(object sender, EventArgs e)
+        {
+            if (discountsListBox.SelectedIndex <= 0)
+            {
+                if (discountsListBox.SelectedIndex == 0)
+                {
+                    MessageBox.Show("Накопительную скидку удалить нельзя!", "Ошибка");
+                }
+                return;
+            }
+
+            if (_currentCustomer != null)
+            {
+                // Удаляем выбранную скидку
+                _currentCustomer.Discounts.RemoveAt(discountsListBox.SelectedIndex);
+
+                // Обновляем интерфейс
+                UpdateDiscountsList();
+            }
+        }
+
+        private void discountsListBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

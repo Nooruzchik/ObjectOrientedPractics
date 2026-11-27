@@ -57,7 +57,7 @@ namespace ObjectOrientedPractics.Model.Discounts
             {
                 if (items[i].Category == _category)
                 {
-                    totalCost = totalCost + items[i].Cost;
+                    totalCost += items[i].Cost;
                 }
             }
 

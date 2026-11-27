@@ -35,6 +35,12 @@
             ItemsLabel = new Label();
             ItemsListBox = new ListBox();
             panel2 = new Panel();
+            Discounts = new GroupBox();
+            label2 = new Label();
+            label1 = new Label();
+            TotalLabel = new Label();
+            DiscountAmountLabel = new Label();
+            DiscountsCheckedListBox = new CheckedListBox();
             CartListBox = new ListBox();
             ClearButton = new Button();
             RemoveButton = new Button();
@@ -48,6 +54,7 @@
             panel1.SuspendLayout();
             tableLayoutPanel2.SuspendLayout();
             panel2.SuspendLayout();
+            Discounts.SuspendLayout();
             SuspendLayout();
             // 
             // tableLayoutPanel1
@@ -124,6 +131,7 @@
             // 
             // panel2
             // 
+            panel2.Controls.Add(Discounts);
             panel2.Controls.Add(CartListBox);
             panel2.Controls.Add(ClearButton);
             panel2.Controls.Add(RemoveButton);
@@ -138,6 +146,77 @@
             panel2.Name = "panel2";
             panel2.Size = new Size(490, 594);
             panel2.TabIndex = 1;
+            // 
+            // Discounts
+            // 
+            Discounts.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            Discounts.Controls.Add(label2);
+            Discounts.Controls.Add(label1);
+            Discounts.Controls.Add(TotalLabel);
+            Discounts.Controls.Add(DiscountAmountLabel);
+            Discounts.Controls.Add(DiscountsCheckedListBox);
+            Discounts.Location = new Point(3, 411);
+            Discounts.Name = "Discounts";
+            Discounts.Size = new Size(484, 183);
+            Discounts.TabIndex = 11;
+            Discounts.TabStop = false;
+            Discounts.Text = "Discounts:";
+            // 
+            // label2
+            // 
+            label2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI Black", 9F, FontStyle.Bold);
+            label2.Location = new Point(427, 123);
+            label2.Name = "label2";
+            label2.Size = new Size(54, 15);
+            label2.TabIndex = 4;
+            label2.Text = "TOTAL :";
+            // 
+            // label1
+            // 
+            label1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI Black", 9F, FontStyle.Bold);
+            label1.Location = new Point(365, 22);
+            label1.Name = "label1";
+            label1.Size = new Size(123, 15);
+            label1.TabIndex = 3;
+            label1.Text = "Discounts Amount:";
+            // 
+            // TotalLabel
+            // 
+            TotalLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            TotalLabel.Font = new Font("Segoe UI Black", 16F, FontStyle.Bold);
+            TotalLabel.Location = new Point(369, 138);
+            TotalLabel.Name = "TotalLabel";
+            TotalLabel.Size = new Size(109, 39);
+            TotalLabel.TabIndex = 2;
+            TotalLabel.Text = "0";
+            TotalLabel.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // DiscountAmountLabel
+            // 
+            DiscountAmountLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            DiscountAmountLabel.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold);
+            DiscountAmountLabel.Location = new Point(382, 56);
+            DiscountAmountLabel.Name = "DiscountAmountLabel";
+            DiscountAmountLabel.Size = new Size(100, 23);
+            DiscountAmountLabel.TabIndex = 1;
+            DiscountAmountLabel.Text = "0";
+            DiscountAmountLabel.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // DiscountsCheckedListBox
+            // 
+            DiscountsCheckedListBox.BorderStyle = BorderStyle.None;
+            DiscountsCheckedListBox.CheckOnClick = true;
+            DiscountsCheckedListBox.FormattingEnabled = true;
+            DiscountsCheckedListBox.IntegralHeight = false;
+            DiscountsCheckedListBox.Location = new Point(8, 22);
+            DiscountsCheckedListBox.Name = "DiscountsCheckedListBox";
+            DiscountsCheckedListBox.Size = new Size(292, 155);
+            DiscountsCheckedListBox.TabIndex = 0;
+            DiscountsCheckedListBox.ItemCheck += DiscountsCheckedListBox_ItemCheck;
             // 
             // CartListBox
             // 
@@ -247,6 +326,8 @@
             tableLayoutPanel2.ResumeLayout(false);
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
+            Discounts.ResumeLayout(false);
+            Discounts.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -268,5 +349,11 @@
         private Panel panel1;
         private TableLayoutPanel tableLayoutPanel2;
         private Button AddButton;
+        private GroupBox Discounts;
+        private CheckedListBox DiscountsCheckedListBox;
+        private Label label1;
+        private Label TotalLabel;
+        private Label DiscountAmountLabel;
+        private Label label2;
     }
 }

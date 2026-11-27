@@ -99,7 +99,8 @@ namespace ObjectOrientedPractics.View.Tabs
                     _allOrders.Add(order);
 
                     OrdersDataGridView.Rows.Add(order.Id, order.CreationDate.ToString("g"),
-                        _customers[i].FullName, addressStr, order.TotalCost.ToString("C2"), order.Status);
+                        _customers[i].FullName, addressStr, order.TotalCost.ToString("C2"),
+                         order.DiscountAmount, order.Total, order.Status);
                 }
             }
         }
@@ -162,14 +163,15 @@ namespace ObjectOrientedPractics.View.Tabs
             OrderItemsListBox.DataSource = _currentOrder.Items;
             OrderItemsListBox.DisplayMember = nameof(Item.Name);
 
+            // цены
             PriceLabel.Text = _currentOrder.TotalCost.ToString("C2");
+            TotalLabel.Text = _currentOrder.Total.ToString("C2");
 
             // Показываем или скрываем панель
             if (_selectedPriorityOrder != null)
             {
                 DeliveryTimeComboBox.Visible = true;
-                priorityOptionsPanel.Visible = true; 
-
+                priorityOptionsPanel.Visible = true;
                 DeliveryTimeComboBox.SelectedItem = _selectedPriorityOrder.DeliveryTime;
             }
             else
@@ -191,7 +193,7 @@ namespace ObjectOrientedPractics.View.Tabs
             if (OrdersDataGridView.SelectedRows.Count > 0)
             {
                 int rowIndex = OrdersDataGridView.SelectedRows[0].Index;
-                OrdersDataGridView.Rows[rowIndex].Cells[5].Value = _currentOrder.Status;
+                OrdersDataGridView.Rows[rowIndex].Cells[7].Value = _currentOrder.Status;
             }
         }
 

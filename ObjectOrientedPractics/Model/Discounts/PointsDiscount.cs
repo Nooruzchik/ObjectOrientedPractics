@@ -24,7 +24,6 @@ namespace ObjectOrientedPractics.Model.Discounts
             }
             private set
             {
-                // Защита: баллы не могут быть отрицательными
                 if (value >= 0)
                 {
                     _points = value;
@@ -81,7 +80,7 @@ namespace ObjectOrientedPractics.Model.Discounts
             double discount = Calculate(items);
 
             int pointsToSubtract = (int)discount;
-            Points = Points - pointsToSubtract;
+            Points -= pointsToSubtract;
 
             return discount;
         }
@@ -102,7 +101,7 @@ namespace ObjectOrientedPractics.Model.Discounts
 
             int roundedPointsToAdd = (int)Math.Ceiling(pointsToAdd);
 
-            Points = Points + roundedPointsToAdd;
+            Points += roundedPointsToAdd;
         }
 
         public string Info
