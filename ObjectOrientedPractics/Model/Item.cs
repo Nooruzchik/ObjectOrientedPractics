@@ -10,7 +10,7 @@ using System.Xml.Linq;
 
 namespace ObjectOrientedPractics.Model
 {
-    public class Item
+    public class Item : ICloneable, IEquatable<Item>, IComparable<Item>
     {
         /// <summary>
         /// id.
@@ -109,6 +109,93 @@ namespace ObjectOrientedPractics.Model
             Cost = cost;
             Category = category;
             _id = IdGenerator.GetNextId();
+        }
+
+        /// <summary>
+        /// Приватный конструктор для клонирования, сохраняющий Id.
+        /// </summary>
+        private Item(int id, string name, string info, double cost, Category category)
+        {
+            _id = id;
+            Name = name;
+            Info = info;
+            Cost = cost;
+            Category = category;
+        }
+
+        /// <summary>
+        /// Создаёт копию товара
+        /// </summary>
+        /// <returns>Новый объект <see cref="Item"/> с теми же значениями полей и тем же Id.</returns>
+        public object Clone()
+        {
+            return new Item(this.Id, this.Name, this.Info, this.Cost, this.Category);
+        }
+
+        /// <summary>
+        /// Сравнивает два товара по идентификатору.
+        /// </summary>
+        /// <param name="obj">Объект для сравнения.</param>
+        /// <returns>True, если Id совпадают.</returns>
+        public override bool Equals(object obj)
+        {
+            return Equals(obj as Item);
+        }
+
+        /// <summary>
+        /// Сравнивает два товара по идентификатору.
+        /// </summary>
+        /// <param name="other">Другой товар.</param>
+        /// <returns>True, если Id совпадают.</returns>
+        public bool Equals(Item other)
+        {
+            if (other is null)
+            {
+                return false;
+            }
+            if (ReferenceEquals(this, other))
+            {
+                return true;
+            }
+
+            return this.Id == other.Id;
+        }
+
+        /// <summary>
+        /// Возвращает хеш-код на основе идентификатора.
+        /// </summary>
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(Id);
+        }
+
+        /// <summary>
+        /// Сравнивает два товара на равенство.
+        /// </summary>
+        public static bool operator ==(Item left, Item right)
+        {
+            return EqualityComparer<Item>.Default.Equals(left, right);
+        }
+
+        /// <summary>
+        /// Сравнивает два товара на неравенство.
+        /// </summary>
+        public static bool operator !=(Item left, Item right)
+        {
+            return !(left == right);
+        }
+
+        /// <summary>
+        /// Сравнивает два товара по стоимости.
+        /// </summary>
+        public int CompareTo(Item other)
+        {
+            if (other is null)
+            {
+                return 1;
+            }
+
+            return this.Cost.CompareTo(other.Cost);
         }
 
         public override string ToString()

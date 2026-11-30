@@ -9,7 +9,7 @@ namespace ObjectOrientedPractics.Model
     /// <summary>
     /// Хранит список товаров, выбранных покупателем для оформления заказа.
     /// </summary>
-    public class Cart
+    public class Cart : ICloneable
     {
         /// <summary>
         /// Список товаров в корзине.
@@ -50,6 +50,27 @@ namespace ObjectOrientedPractics.Model
 
                 return total;
             }
+        }
+
+        /// <summary>
+        /// Создаёт копию корзины: новый список с клонированными товарами.
+        /// </summary>
+        /// <returns>Новый объект <see cref="Cart"/>.</returns>
+        public object Clone()
+        {
+            Cart clone = new Cart();
+            clone.Items = new List<Item>();
+
+            if (this.Items != null)
+            {
+                foreach (Item item in this.Items)
+                {
+                    // item.Clone() возвращает object, приводим к Item
+                    clone.Items.Add((Item)item.Clone());
+                }
+            }
+
+            return clone;
         }
     }
 }

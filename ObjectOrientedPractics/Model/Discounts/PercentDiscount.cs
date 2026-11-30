@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace ObjectOrientedPractics.Model.Discounts
 {
-    public class PercentDiscount : IDiscount
+    public class PercentDiscount : IDiscount, IComparable<PercentDiscount>
     {
         private Category _category;
         private int _percent;
@@ -106,5 +106,14 @@ namespace ObjectOrientedPractics.Model.Discounts
             }
         }
 
+        public int CompareTo(PercentDiscount other)
+        {
+            if (other is null)
+            {
+                return 1;
+            }
+
+            return this.Percent.CompareTo(other.Percent);
+        }
     }
 }

@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace ObjectOrientedPractics.Model.Orders
 {
-    public class Order
+    public class Order : IEquatable<Order>
     {
         /// <summary>
         /// Уникальный идентификатор заказа.
@@ -132,6 +132,54 @@ namespace ObjectOrientedPractics.Model.Orders
             {
                 _items.AddRange(items);
             }
+        }
+
+        /// <inheritdoc/>
+        public override bool Equals(object obj)
+        {
+            return Equals(obj as Order);
+        }
+
+        /// <summary>
+        /// Сравнивает два заказа по идентификатору.
+        /// </summary>
+        /// <param name="other">Другой заказ.</param>
+        /// <returns>True, если Id совпадают.</returns>
+        public bool Equals(Order other)
+        {
+            if (other is null)
+            {
+                return false;
+            }
+
+            if (ReferenceEquals(this, other))
+            {
+                return true;
+            }
+
+            return this.Id == other.Id;
+        }
+
+        /// <inheritdoc/>
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(Id);
+        }
+
+        /// <summary>
+        /// Сравнивает два заказа на равенство.
+        /// </summary>
+        public static bool operator ==(Order left, Order right)
+        {
+            return EqualityComparer<Order>.Default.Equals(left, right);
+        }
+
+        /// <summary>
+        /// Сравнивает два заказа на неравенство.
+        /// </summary>
+        public static bool operator !=(Order left, Order right)
+        {
+            return !(left == right);
         }
     }
 }

@@ -11,7 +11,7 @@ namespace ObjectOrientedPractics.Model
     /// <summary>
     /// Хранит данные об адресе доставки.
     /// </summary>
-    public class Address
+    public class Address : ICloneable, IEquatable<Address>
     {
         /// <summary>
         /// Почтовый индекс. Шестизначное число.
@@ -156,6 +156,55 @@ namespace ObjectOrientedPractics.Model
             Street = street;
             Building = building;
             Apartment = apartment;
+        }
+
+        /// <summary>
+        /// Создаёт копию адреса.
+        /// </summary>
+        /// <returns>Новый объект <see cref="Address"/> с теми же значениями полей.</returns>
+        public object Clone()
+        {
+            return new Address(this.Index, this.Country, this.City, this.Street, this.Building, this.Apartment);
+        }
+
+        public override bool Equals(object obj)
+        {
+            return Equals(obj as Address);
+        }
+
+        public bool Equals(Address other)
+        {
+            if (other is null)
+            {
+                return false;
+            }
+
+            if (ReferenceEquals(this, other)) 
+            {
+                return true;
+            }
+
+            return this.Index == other.Index
+            && this.Country == other.Country
+            && this.City == other.City
+            && this.Street == other.Street
+            && this.Building == other.Building
+            && this.Apartment == other.Apartment;
+        }
+
+        public override int GetHashCode()
+        {
+            return HashCode.Combine(Index, Country, City, Street, Building, Apartment);
+        }
+
+        public static bool operator ==(Address left, Address right)
+        {
+            return EqualityComparer<Address>.Default.Equals(left, right);
+        }
+
+        public static bool operator !=(Address left, Address right)
+        {
+            return !(left == right);
         }
 
         public override string ToString()

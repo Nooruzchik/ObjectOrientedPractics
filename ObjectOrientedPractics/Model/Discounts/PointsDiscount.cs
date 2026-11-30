@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ObjectOrientedPractics.Model.Discounts
 {
-    public class PointsDiscount : IDiscount
+    public class PointsDiscount : IDiscount, IComparable<PointsDiscount>
     {
         /// <summary>
         /// Количество накопленных баллов
@@ -110,6 +110,16 @@ namespace ObjectOrientedPractics.Model.Discounts
             {
                 return "Накопительная - " + Points + "баллов";
             }
+        }
+
+        public int CompareTo(PointsDiscount other)
+        {
+            if (other is null)
+            {
+                return 1;
+            }
+
+            return this.Points.CompareTo(other.Points);
         }
     }
 }
