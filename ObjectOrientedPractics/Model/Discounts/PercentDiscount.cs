@@ -42,7 +42,7 @@ namespace ObjectOrientedPractics.Model.Discounts
         }
 
         /// <summary>
-        /// Вспомогательный метод: считает общую стоимость товаров ТОЛЬКО нужной категории.
+        /// метод считает общую стоимость товаров ТОЛЬКО нужной категории.
         /// </summary>
         private double GetTotalCostForCategory(List<Item> items)
         { 

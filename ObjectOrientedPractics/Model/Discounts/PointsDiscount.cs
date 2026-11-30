@@ -42,7 +42,7 @@ namespace ObjectOrientedPractics.Model.Discounts
 
             for (int i = 0; i < items.Count; i++)
             {
-                totalCost = totalCost + items[i].Cost;
+                totalCost += items[i].Cost;
             }
 
             return totalCost;
