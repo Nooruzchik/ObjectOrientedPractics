@@ -53,7 +53,7 @@ namespace ObjectOrientedPractics.Model
         }
 
         /// <summary>
-        /// Создаёт копию корзины: новый список с клонированными товарами.
+        /// Создаёт копию корзины: новый список с клонированными товарами
         /// </summary>
         /// <returns>Новый объект <see cref="Cart"/>.</returns>
         public object Clone()
@@ -65,7 +65,6 @@ namespace ObjectOrientedPractics.Model
             {
                 foreach (Item item in this.Items)
                 {
-                    // item.Clone() возвращает object, приводим к Item
                     clone.Items.Add((Item)item.Clone());
                 }
             }

@@ -204,7 +204,6 @@ namespace ObjectOrientedPractics.View.Tabs
                 return;
             }
 
-            // Используем полиморфизм: вызываем Info у каждого объекта в списке скидок
             for (int i = 0; i < _currentCustomer.Discounts.Count; i++)
             {
                 discountsListBox.Items.Add(_currentCustomer.Discounts[i].Info);

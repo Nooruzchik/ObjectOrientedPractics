@@ -172,6 +172,7 @@ namespace ObjectOrientedPractics.Model
             return Equals(obj as Address);
         }
 
+        /// Сравнивает два адреса по всем полям
         public bool Equals(Address other)
         {
             if (other is null)
@@ -197,11 +198,13 @@ namespace ObjectOrientedPractics.Model
             return HashCode.Combine(Index, Country, City, Street, Building, Apartment);
         }
 
+        /// Сравнивает два адреса на равенство
         public static bool operator ==(Address left, Address right)
         {
             return EqualityComparer<Address>.Default.Equals(left, right);
         }
 
+        /// Сравнивает два адреса на неравенство.
         public static bool operator !=(Address left, Address right)
         {
             return !(left == right);

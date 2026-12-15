@@ -112,7 +112,7 @@ namespace ObjectOrientedPractics.Model
         }
 
         /// <summary>
-        /// Приватный конструктор для клонирования, сохраняющий Id.
+        /// Приватный конструктор для клонирования с сохранение Id
         /// </summary>
         private Item(int id, string name, string info, double cost, Category category)
         {
@@ -133,7 +133,7 @@ namespace ObjectOrientedPractics.Model
         }
 
         /// <summary>
-        /// Сравнивает два товара по идентификатору.
+        /// Сравнивает два товара по id
         /// </summary>
         /// <param name="obj">Объект для сравнения.</param>
         /// <returns>True, если Id совпадают.</returns>

@@ -160,7 +160,6 @@ namespace ObjectOrientedPractics.Model.Orders
             return this.Id == other.Id;
         }
 
-        /// <inheritdoc/>
         public override int GetHashCode()
         {
             return HashCode.Combine(Id);

@@ -112,6 +112,7 @@ namespace ObjectOrientedPractics.Model.Discounts
             }
         }
 
+        /// Сравнивает две накопительные скидки по количеству баллов
         public int CompareTo(PointsDiscount other)
         {
             if (other is null)

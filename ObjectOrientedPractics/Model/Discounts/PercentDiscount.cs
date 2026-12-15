@@ -106,6 +106,7 @@ namespace ObjectOrientedPractics.Model.Discounts
             }
         }
 
+        /// Сравнивает две процентные скидки по текущему проценту
         public int CompareTo(PercentDiscount other)
         {
             if (other is null)

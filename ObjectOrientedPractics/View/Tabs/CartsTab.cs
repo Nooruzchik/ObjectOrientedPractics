@@ -339,7 +339,7 @@ namespace ObjectOrientedPractics.View.Tabs
             // Идем по всем скидкам
             for (int i = 0; i < DiscountsCheckedListBox.Items.Count; i++)
             {
-                // Если стоит галочка — считаем эту скидку
+                // Если стоит галочка считаем эту скидку
                 if (DiscountsCheckedListBox.GetItemChecked(i))
                 {
                     totalDiscount += _currentCustomer.Discounts[i].Calculate(cartItems);
