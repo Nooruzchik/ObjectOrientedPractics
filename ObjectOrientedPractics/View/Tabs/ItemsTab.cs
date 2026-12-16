@@ -23,9 +23,19 @@ namespace ObjectOrientedPractics.View.Tabs
         private BindingList<Item> _items = new BindingList<Item>();
 
         /// <summary>
+        /// Список товаров, отображаемых в ListBox с учётом фильтрации.
+        /// </summary>
+        private List<Item> _displayedItems = new List<Item>();
+
+        /// <summary>
         /// Товар, выбранный в списке в данный момент
         /// </summary>
         private Item _currentItem;
+
+        /// <summary>
+        /// Признак того, что метод UpdateDisplayedItems уже выполняется
+        /// </summary>
+        private bool _isUpdating = false;
 
         /// <summary>
         /// Возвращает и задаёт список товаров, отображаемых на вкладке.
@@ -36,7 +46,7 @@ namespace ObjectOrientedPractics.View.Tabs
             set
             {
                 _items = value ?? new BindingList<Item>();
-                ItemsListBox.DataSource = _items;
+                UpdateDisplayedItems();
             }
         }
 
@@ -46,10 +56,100 @@ namespace ObjectOrientedPractics.View.Tabs
 
             // Заполняем ComboBox значениями перечисления Category
             CategoryComboBox.DataSource = Enum.GetValues(typeof(Category));
-
-            // Один раз привязываем список — дальше всё обновляется само
-            ItemsListBox.DataSource = _items;
             ItemsListBox.DisplayMember = nameof(Item.Name);
+
+            // Сортировка по умолчанию — по имени (первый пункт списка).
+            SortComboBox.SelectedIndex = 0;
+
+            // Подписка на события (если не привязаны в дизайнере).
+            FindTextBox.TextChanged += FindTextBox_TextChanged;
+            SortComboBox.SelectedIndexChanged += SortComboBox_SelectedIndexChanged;
+
+            UpdateDisplayedItems();
+        }
+
+        private void UpdateDisplayedItems()
+        {
+            if (_isUpdating)
+            {
+                return;
+            }
+
+            _isUpdating = true;
+
+            string searchText = FindTextBox.Text;
+
+            // Фильтрация
+            IEnumerable<Item> source;
+            if (string.IsNullOrWhiteSpace(searchText))
+            {
+                source = _items;
+            }
+            else
+            {
+                source = DataTools.Filter(_items, IsNameContainsSearchText);
+            }
+
+
+            // Сортировка согласно выбранному пункту
+            _displayedItems = ApplySort(source);
+
+            Item selectedItem = _currentItem;
+
+            ItemsListBox.DataSource = null;
+            ItemsListBox.DataSource = _displayedItems;
+            ItemsListBox.DisplayMember = nameof(Item.Name);
+
+            if (selectedItem != null)
+            {
+                int index = _displayedItems.IndexOf(selectedItem);
+                if (index >= 0)
+                {
+                    ItemsListBox.SelectedIndex = index;
+                }
+                else
+                {
+                    ClearTextBox();
+                }
+            }
+
+            _isUpdating = false;
+        }
+
+        /// <summary>
+        /// Применяет выбранный в <see cref="SortComboBox"/> способ сортировки
+        /// </summary>
+        private List<Item> ApplySort(IEnumerable<Item> items)
+        {
+            string sortMode = SortComboBox.SelectedItem as string;
+
+            if (sortMode == "Cost (Возрастанию)")
+            {
+                return DataTools.Sort(items, DataTools.SortByCostAscending);
+            }
+
+            if (sortMode == "Cost (Убыванию)")
+            {
+                return DataTools.Sort(items, DataTools.SortByCostDescending);
+            }
+
+            // По умолчанию — по имени.
+            return DataTools.Sort(items, DataTools.SortByName);
+        }
+
+        private bool IsNameContainsSearchText(Item item)
+        {
+            return item.Name.Contains(FindTextBox.Text, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private void FindTextBox_TextChanged(object sender, EventArgs e)
+        {
+            UpdateDisplayedItems();
+        }
+
+        private void SortComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            UpdateDisplayedItems();
         }
 
         private void AddButton_click(object sender, EventArgs e)
@@ -67,6 +167,7 @@ namespace ObjectOrientedPractics.View.Tabs
                 double.Parse(CostTextBox.Text),
                 (Category)CategoryComboBox.SelectedItem));
 
+            UpdateDisplayedItems();
             ClearTextBox();
         }
 
@@ -75,6 +176,7 @@ namespace ObjectOrientedPractics.View.Tabs
             if (ItemsListBox.SelectedItem is Item item)
             {
                 _items.Remove(item);
+                UpdateDisplayedItems();
                 ClearTextBox();
             }
         }
@@ -136,10 +238,6 @@ namespace ObjectOrientedPractics.View.Tabs
             ValidateName();
         }
 
-        private void DescriptionTextBox_TextChanged(object sender, EventArgs e)
-        {
-
-        }
 
         private void ClearTextBox()
         {
@@ -177,8 +275,13 @@ namespace ObjectOrientedPractics.View.Tabs
                 _currentItem.Category = (Category)CategoryComboBox.SelectedItem;
 
 
-                _items.ResetItem(_items.IndexOf(_currentItem));
+                int indexInItems = _items.IndexOf(_currentItem);
+                if (indexInItems >= 0)
+                {
+                    _items.ResetItem(indexInItems);
+                }
 
+                UpdateDisplayedItems();
                 ClearTextBox();
             }
             catch (ArgumentException ex)
@@ -201,7 +304,13 @@ namespace ObjectOrientedPractics.View.Tabs
             }
 
             _currentItem.Category = (Category)CategoryComboBox.SelectedItem;
-            _items.ResetItem(_items.IndexOf(_currentItem));
+
+            int indexInItems = _items.IndexOf(_currentItem);
+            if (indexInItems >= 0)
+            {
+                _items.ResetItem(indexInItems);
+            }
+
         }
     }
 }

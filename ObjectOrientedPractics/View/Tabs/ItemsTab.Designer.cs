@@ -29,6 +29,10 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
+            SortComboBox = new ComboBox();
+            label2 = new Label();
+            FindTextBox = new TextBox();
+            label = new Label();
             tableLayoutPanel2 = new TableLayoutPanel();
             AddButton = new Button();
             RemoveButton = new Button();
@@ -57,6 +61,10 @@
             // 
             // panel1
             // 
+            panel1.Controls.Add(SortComboBox);
+            panel1.Controls.Add(label2);
+            panel1.Controls.Add(FindTextBox);
+            panel1.Controls.Add(label);
             panel1.Controls.Add(tableLayoutPanel2);
             panel1.Controls.Add(ItemsListBox);
             panel1.Controls.Add(ItemsLabel);
@@ -65,6 +73,45 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(314, 594);
             panel1.TabIndex = 0;
+            // 
+            // SortComboBox
+            // 
+            SortComboBox.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            SortComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            SortComboBox.FormattingEnabled = true;
+            SortComboBox.Items.AddRange(new object[] { "Name", "Cost (возростанию)", "Cost (Убыванию)" });
+            SortComboBox.Location = new Point(64, 515);
+            SortComboBox.Name = "SortComboBox";
+            SortComboBox.Size = new Size(244, 23);
+            SortComboBox.TabIndex = 12;
+            SortComboBox.SelectedIndexChanged += SortComboBox_SelectedIndexChanged;
+            // 
+            // label2
+            // 
+            label2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            label2.AutoSize = true;
+            label2.Location = new Point(3, 518);
+            label2.Name = "label2";
+            label2.Size = new Size(56, 15);
+            label2.TabIndex = 11;
+            label2.Text = "Order by:";
+            // 
+            // FindTextBox
+            // 
+            FindTextBox.Location = new Point(45, 32);
+            FindTextBox.Name = "FindTextBox";
+            FindTextBox.Size = new Size(266, 23);
+            FindTextBox.TabIndex = 4;
+            FindTextBox.TextChanged += FindTextBox_TextChanged;
+            // 
+            // label
+            // 
+            label.AutoSize = true;
+            label.Location = new Point(9, 35);
+            label.Name = "label";
+            label.Size = new Size(30, 15);
+            label.TabIndex = 3;
+            label.Text = "Find";
             // 
             // tableLayoutPanel2
             // 
@@ -123,9 +170,9 @@
             ItemsListBox.FormattingEnabled = true;
             ItemsListBox.IntegralHeight = false;
             ItemsListBox.ItemHeight = 15;
-            ItemsListBox.Location = new Point(3, 25);
+            ItemsListBox.Location = new Point(3, 62);
             ItemsListBox.Name = "ItemsListBox";
-            ItemsListBox.Size = new Size(308, 513);
+            ItemsListBox.Size = new Size(308, 444);
             ItemsListBox.TabIndex = 1;
             ItemsListBox.SelectedIndexChanged += ItemsListBox_SelectedIndexChanged;
             // 
@@ -211,7 +258,6 @@
             DescriptionTextBox.Name = "DescriptionTextBox";
             DescriptionTextBox.Size = new Size(444, 144);
             DescriptionTextBox.TabIndex = 8;
-            DescriptionTextBox.TextChanged += DescriptionTextBox_TextChanged;
             // 
             // DescriptionLabel
             // 
@@ -327,5 +373,9 @@
         private ComboBox CategoryComboBox;
         private Label CategoryLabel;
         private Label label1;
+        private TextBox FindTextBox;
+        private Label label;
+        private ComboBox SortComboBox;
+        private Label label2;
     }
 }
