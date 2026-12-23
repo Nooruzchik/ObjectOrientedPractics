@@ -43,6 +43,8 @@ namespace ObjectOrientedPractics.Model
         /// </summary>
         private string _apartment;
 
+        public event EventHandler<EventArgs> AddressChanged;
+
         /// <summary>
         /// Возвращает и задаёт почтовый индекс. Шестизначное число.
         /// </summary>
@@ -56,7 +58,16 @@ namespace ObjectOrientedPractics.Model
                     throw new ArgumentException(
                         "Index должен быть шестизначным числом (от 100000 до 999999).");
                 }
-                _index = value;
+
+                if (_index != value) 
+                {
+                    _index = value;
+                    
+                    if (AddressChanged != null)
+                    {
+                        AddressChanged.Invoke(this, EventArgs.Empty);
+                    }
+                }
             }
         }
 
@@ -82,7 +93,16 @@ namespace ObjectOrientedPractics.Model
             set
             {
                 ValueValidator.AssertStringOnLength(value, 50, nameof(City));
-                _city = value;
+
+                if (_city != value)
+                {
+                    _city = value;
+
+                    if (AddressChanged != null)
+                    {
+                        AddressChanged.Invoke(this, EventArgs.Empty);
+                    }
+                }
             }
         }
 
@@ -95,7 +115,16 @@ namespace ObjectOrientedPractics.Model
             set
             {
                 ValueValidator.AssertStringOnLength(value, 100, nameof(Street));
-                _street = value;
+
+                if (_street != value)
+                {
+                    _street = value;
+
+                    if (AddressChanged != null)
+                    {
+                        AddressChanged.Invoke(this, EventArgs.Empty);
+                    }
+                }
             }
         }
 
@@ -108,7 +137,16 @@ namespace ObjectOrientedPractics.Model
             set
             {
                 ValueValidator.AssertStringOnLength(value, 10, nameof(Building));
-                _building = value;
+
+                if (_building != value)
+                {
+                    _building = value;
+
+                    if (AddressChanged != null)
+                    {
+                        AddressChanged.Invoke(this, EventArgs.Empty);
+                    }
+                }
             }
         }
 
@@ -121,7 +159,16 @@ namespace ObjectOrientedPractics.Model
             set
             {
                 ValueValidator.AssertStringOnLength(value, 10, nameof(Apartment));
-                _apartment = value;
+
+                if (_apartment != value)
+                {
+                    _apartment = value;
+
+                    if (AddressChanged != null)
+                    {
+                        AddressChanged.Invoke(this, EventArgs.Empty);
+                    }
+                }
             }
         }
 

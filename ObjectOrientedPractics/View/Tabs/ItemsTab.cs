@@ -38,6 +38,11 @@ namespace ObjectOrientedPractics.View.Tabs
         private bool _isUpdating = false;
 
         /// <summary>
+        /// Событие изменения списка товаров (добавление, удаление, редактирование)
+        /// </summary>
+        public event EventHandler<EventArgs> ItemsChanged;
+
+        /// <summary>
         /// Возвращает и задаёт список товаров, отображаемых на вкладке.
         /// </summary>
         public BindingList<Item> Items
@@ -61,7 +66,7 @@ namespace ObjectOrientedPractics.View.Tabs
             // Сортировка по умолчанию — по имени (первый пункт списка).
             SortComboBox.SelectedIndex = 0;
 
-            // Подписка на события (если не привязаны в дизайнере).
+            // Подписка на события
             FindTextBox.TextChanged += FindTextBox_TextChanged;
             SortComboBox.SelectedIndexChanged += SortComboBox_SelectedIndexChanged;
 
@@ -167,6 +172,11 @@ namespace ObjectOrientedPractics.View.Tabs
                 double.Parse(CostTextBox.Text),
                 (Category)CategoryComboBox.SelectedItem));
 
+            if (ItemsChanged != null)
+            {
+                ItemsChanged.Invoke(this, EventArgs.Empty);
+            }
+
             UpdateDisplayedItems();
             ClearTextBox();
         }
@@ -176,6 +186,12 @@ namespace ObjectOrientedPractics.View.Tabs
             if (ItemsListBox.SelectedItem is Item item)
             {
                 _items.Remove(item);
+
+                if (ItemsChanged != null)
+                {
+                    ItemsChanged.Invoke(this, EventArgs.Empty);
+                }
+
                 UpdateDisplayedItems();
                 ClearTextBox();
             }
@@ -281,6 +297,11 @@ namespace ObjectOrientedPractics.View.Tabs
                     _items.ResetItem(indexInItems);
                 }
 
+                if (ItemsChanged != null)
+                {
+                    ItemsChanged.Invoke(this, EventArgs.Empty);
+                }
+
                 UpdateDisplayedItems();
                 ClearTextBox();
             }
@@ -303,12 +324,24 @@ namespace ObjectOrientedPractics.View.Tabs
                 return;
             }
 
-            _currentItem.Category = (Category)CategoryComboBox.SelectedItem;
+            Category newCategory = (Category)CategoryComboBox.SelectedItem;
+
+            if (_currentItem.Category == newCategory)
+            {
+                return;
+            }
+
+            _currentItem.Category = newCategory;
 
             int indexInItems = _items.IndexOf(_currentItem);
             if (indexInItems >= 0)
             {
                 _items.ResetItem(indexInItems);
+            }
+
+            if (ItemsChanged != null)
+            {
+                ItemsChanged.Invoke(this, EventArgs.Empty);
             }
 
         }

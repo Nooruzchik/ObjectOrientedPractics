@@ -42,6 +42,12 @@ namespace ObjectOrientedPractics.Model
         /// </summary>
         public Category Category { get; set; }
 
+        public event EventHandler<EventArgs> NameChanged;
+
+        public event EventHandler<EventArgs> CostChanged;
+
+        public event EventHandler<EventArgs> InfoChanged;
+
         /// <summary>
         /// возвращает и задает имя.
         /// </summary>
@@ -51,7 +57,15 @@ namespace ObjectOrientedPractics.Model
             set
             {
                 ValueValidator.AssertStringOnLength(value, 200, nameof(Name));
-                _name = value;
+                if (_name != value)
+                {
+                    _name = value;
+                    
+                    if (NameChanged != null)
+                    {
+                        NameChanged.Invoke(this, EventArgs.Empty);
+                    }
+                }
             }
         }
 
@@ -64,7 +78,16 @@ namespace ObjectOrientedPractics.Model
             set
             {
                 ValueValidator.AssertStringOnLength(value, 1000, nameof(Info));
-                _info = value;
+                
+                if (_info != value)
+                {
+                    _info = value;
+
+                    if (InfoChanged != null)
+                    {
+                        InfoChanged.Invoke(this, EventArgs.Empty);
+                    }
+                }
             }
         }
 
@@ -82,7 +105,15 @@ namespace ObjectOrientedPractics.Model
                     throw new ArgumentException("Цена товара может быть от 0 до 100000");
                 }
 
-                _cost = value;
+                if (_cost != value)
+                {
+                    _cost = value;
+
+                    if (CostChanged  != null)
+                    {
+                        CostChanged.Invoke(this, EventArgs.Empty);
+                    }
+                }
             }
         }
 

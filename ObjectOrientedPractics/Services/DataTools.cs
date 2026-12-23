@@ -60,16 +60,15 @@ namespace ObjectOrientedPractics.Services
         }
 
         /// <summary>
-        /// Сортирует товары по имени.
+        /// Сортирует товары по имени
         /// </summary>
         public static List<Item> SortByName(IEnumerable<Item> items)
         {
-            return SortInternal(items,
-                (x, y) => string.Compare(x.Name, y.Name, StringComparison.OrdinalIgnoreCase) < 0);
+            return SortInternal(items, (x, y) => string.Compare(x.Name, y.Name, StringComparison.OrdinalIgnoreCase) < 0);
         }
 
         /// <summary>
-        /// Сортирует товары по возрастанию стоимости.
+        /// Сортирует товары по возрастанию стоимости
         /// </summary>
         public static List<Item> SortByCostAscending(IEnumerable<Item> items)
         {
@@ -77,7 +76,7 @@ namespace ObjectOrientedPractics.Services
         }
 
         /// <summary>
-        /// Сортирует товары по убыванию стоимости.
+        /// Сортирует товары по убыванию стоимости
         /// </summary>
         public static List<Item> SortByCostDescending(IEnumerable<Item> items)
         {
@@ -100,7 +99,6 @@ namespace ObjectOrientedPractics.Services
                 }
             }
 
-            // Ручная сортировка (пузырьком), без LINQ.
             for (int i = 0; i < result.Count; i++)
             {
                 for (int j = 1; j < result.Count; j++)

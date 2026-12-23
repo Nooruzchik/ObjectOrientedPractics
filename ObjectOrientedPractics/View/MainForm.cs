@@ -6,7 +6,6 @@ namespace ObjectOrientedPractics
 {
     public partial class MainForm : Form
     {
-
         /// <summary>
         /// Хранит данные о товарах и покупателях.
         /// </summary>
@@ -25,23 +24,15 @@ namespace ObjectOrientedPractics
             cartsTab1.Customers = _store.Customers;
 
             orderTab1.Customers = _store.Customers;
+
+            // Подписка на событие изменения товаров
+            itemTab1.ItemsChanged += ItemTab_ItemsChanged;
         }
 
-        /// <summary>
-        /// Обрабатывает переключение вкладок и обновляет данные.
-        /// </summary>
-        private void TabControl_SelectedIndexChanged(object sender, EventArgs e)
+        private void ItemTab_ItemsChanged(object sender, EventArgs e)
         {
-            // Индексы вкладок: 0 - Items, 1 - Customers, 2 - Carts, 3 - Orders
-
-            if (tabControl1.SelectedIndex == 2) 
-            {
-                cartsTab1.RefreshData();
-            }
-            else if (tabControl1.SelectedIndex == 3)
-            {
-                orderTab1.RefreshData();
-            }
+            cartsTab1.RefreshData();
+            orderTab1.RefreshData();
         }
     }
 }
